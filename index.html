@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craving Station – Small-batch ice cream, delivered cold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --milk:#FFE3EA; --paper:#FFF7F3; --plum:#3B1630; --pista:#A9CF8E;
+  --mango:#FFB52E; --blue:#5B4BDB; --berry:#FF6F91;
+  --display:'Bagel Fat One','Arial Rounded MT Bold',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--milk);color:var(--plum);line-height:1.55;font-size:17px}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--milk);border-bottom:3px solid var(--plum)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--display);font-size:28px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--berry);border:3px solid var(--plum);display:block}
+.links{display:flex;gap:28px;font-weight:500}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.cartbtn{background:var(--plum);color:var(--milk);border:0;border-radius:99px;padding:10px 20px;font-weight:700;display:flex;gap:10px;align-items:center}
+.cartbtn b{background:var(--mango);color:var(--plum);border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 6px}
+.cartbtn.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.12)}}
+
+/* hero */
+.hero{padding:56px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,7.4vw,96px);line-height:.98;letter-spacing:-.01em}
+.hero p.lead{font-size:20px;max-width:30em;margin:22px 0 28px}
+.btn{display:inline-block;background:var(--plum);color:var(--milk);border:3px solid var(--plum);border-radius:99px;padding:13px 28px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--mango)}
+.btn.alt{background:transparent;color:var(--plum)}
+.builder{background:var(--paper);border:3px solid var(--plum);border-radius:32px;padding:24px;box-shadow:8px 8px 0 var(--plum)}
+.builder h2{font-family:var(--display);font-weight:400;font-size:26px}
+.builder small{display:block;margin-bottom:6px;opacity:.8}
+.conewrap{height:320px;display:grid;place-items:center}
+.conewrap svg{height:100%;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(1.5deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip{border:2px solid var(--plum);background:transparent;border-radius:99px;padding:5px 13px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:7px}
+.chip i{width:14px;height:14px;border-radius:50%;border:2px solid var(--plum);display:block}
+.chip:hover{background:var(--mango)}
+.chip[aria-pressed=true]{background:var(--plum);color:var(--milk)}
+.buildrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.buildrow .btn{padding:11px 22px;cursor:pointer}
+
+/* marquee */
+.strip{background:var(--plum);color:var(--milk);font-family:var(--display);font-size:22px;overflow:hidden;white-space:nowrap;padding:12px 0}
+.strip div{display:inline-block;animation:slide 30s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* shop */
+section{padding:80px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+h2.t{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1.05}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:var(--paper);border:3px solid var(--plum);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.card .art{height:190px;display:grid;place-items:center;border-bottom:3px solid var(--plum)}
+.card .art svg{width:130px}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.1}
+.card p{font-size:15px;opacity:.85;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price{font-weight:700;font-size:20px}
+.price span{font-weight:400;font-size:13px;opacity:.7}
+.add{background:var(--mango);border:3px solid var(--plum);border-radius:99px;padding:7px 16px;font-weight:700;transition:background .15s}
+.add:hover{background:var(--pista)}
+
+/* promise */
+.promise{background:var(--pista);border-block:3px solid var(--plum)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.pgrid h3{font-family:var(--display);font-weight:400;font-size:28px;margin-bottom:8px}
+
+/* footer */
+footer{background:var(--plum);color:var(--milk);padding:56px 0 32px}
+.fgrid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer .logo{color:var(--milk)}
+form.news{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+form.news input{padding:12px 18px;border-radius:99px;border:3px solid var(--milk);background:transparent;color:var(--milk);font:inherit;min-width:230px}
+form.news input::placeholder{color:#e9bfd0}
+form.news button{background:var(--mango);color:var(--plum);border:0;border-radius:99px;padding:12px 22px;font-weight:700}
+.copy{margin-top:40px;font-size:14px;opacity:.7}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(59,22,48,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--paper);border-left:3px solid var(--plum);z-index:31;transform:translateX(105%);transition:transform .3s cubic-bezier(.3,.9,.3,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:3px solid var(--plum)}
+.dh h2{font-family:var(--display);font-weight:400;font-size:30px}
+.x{background:none;border:3px solid var(--plum);border-radius:50%;width:38px;height:38px;font-size:18px;line-height:1}
+.items{flex:1;overflow:auto;padding:12px 24px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:2px dashed rgba(59,22,48,.3)}
+.item .dot{width:44px;height:44px;border-radius:50%;border:3px solid var(--plum)}
+.item b{display:block;line-height:1.2}
+.item small{opacity:.75}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:26px;height:26px;border-radius:50%;border:2px solid var(--plum);background:transparent;line-height:1}
+.qty button:hover{background:var(--mango)}
+.empty{text-align:center;padding:60px 10px}
+.empty h3{font-family:var(--display);font-weight:400;font-size:26px;margin-bottom:6px}
+.df{padding:20px 24px;border-top:3px solid var(--plum);background:var(--milk)}
+.row{display:flex;justify-content:space-between;margin-bottom:6px}
+.row.total{font-size:22px;font-weight:700;margin:10px 0 14px}
+.df .btn{width:100%;text-align:center;cursor:pointer}
+.df .btn[disabled]{opacity:.4;cursor:not-allowed}
+.note{font-size:13px;opacity:.75;margin-top:8px;text-align:center}
+.done{padding:60px 24px;text-align:center}
+.done h3{font-family:var(--display);font-weight:400;font-size:34px;margin:10px 0}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--plum);color:var(--milk);padding:12px 22px;border-radius:99px;font-weight:500;z-index:40;transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .links{display:none}
+  .pgrid{grid-template-columns:1fr}
+  section{padding:56px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><i></i>Craving Station</a>
+    <nav class="links" aria-label="Main">
+      <a href="#flavours">Flavours</a>
+      <a href="#promise">Our promise</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Scoop it your way.</h1>
+        <p class="lead">Small-batch ice cream made fresh every morning in Pune, packed in dry ice and delivered cold to your door. Build a cone, or fill your freezer.</p>
+        <a class="btn" href="#flavours">Shop all flavours</a>
+      </div>
+      <div class="builder" aria-label="Cone builder">
+        <h2>Build your cone</h2>
+        <small>Pick up to 3 scoops. Each one is ₹70.</small>
+        <div class="conewrap"><div id="coneArt" style="height:100%"></div></div>
+        <div class="chips" id="chips"></div>
+        <div class="buildrow">
+          <b id="coneName" style="max-width:15em"></b>
+          <button class="btn" id="addCone">Add cone · <span id="conePrice"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true"><div id="marq"></div></div>
+
+  <section id="flavours">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="t">Tubs for your freezer</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter flavours"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="promise" id="promise">
+    <div class="wrap pgrid">
+      <div><h3>Churned this morning</h3><p>Every order is made in small batches with whole milk from local farms, so nothing sits in a warehouse for months.</p></div>
+      <div><h3>Real ingredients</h3><p>Alphonso mangoes, Kashmiri pistachios, Belgian chocolate. No artificial colours or flavours, ever.</p></div>
+      <div><h3>Delivered still frozen</h3><p>Dry-ice packaging keeps your tubs hard for up to 6 hours. Free delivery on orders above ₹799.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><i></i>Suffi's Icecream</a>
+        <p style="margin-top:12px;max-width:22em">Kothrud, Pune · Open daily, 11 am to 11 pm<br>hello@suffisicecream.example</p>
+      </div>
+      <div>
+        <b>Get flavour drops in your inbox</b>
+        <form class="news" id="news">
+          <input type="email" required placeholder="Your email" aria-label="Email address">
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <p class="copy">© 2026 Suffi's Icecream. Made with love and a lot of cream.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="dh"><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df">
+    <div class="row"><span>Subtotal</span><span id="sub"></span></div>
+    <div class="row"><span>Delivery</span><span id="ship"></span></div>
+    <div class="row total"><span>Total</span><span id="total"></span></div>
+    <button class="btn" id="checkout">Place order</button>
+    <p class="note">Demo store: no payment is taken.</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const FLAVOURS=[
+ {id:'pista',name:'Kashmiri Pistachio',c:'#A9CF8E',bg:'#E3F1D8',cat:'Nutty',price:379,d:'Roasted pistachios folded into sweet cream, with a salty crunch.'},
+ {id:'mango',name:'Alphonso Mango',c:'#FFB52E',bg:'#FFE8B3',cat:'Fruity',price:349,d:'Ripe Ratnagiri mangoes, nothing else but cream and a squeeze of lime.'},
+ {id:'choc',name:'Dark Belgian Chocolate',c:'#6B3A26',bg:'#EBC9B6',cat:'Chocolatey',price:399,d:'70% cocoa, deep and bittersweet, with shavings of dark chocolate.'},
+ {id:'straw',name:'Strawberry Cheesecake',c:'#FF8FA8',bg:'#FFD3DD',cat:'Fruity',price:359,d:'Tangy cream cheese ice cream, strawberry ribbons and biscuit crumble.'},
+ {id:'caramel',name:'Salted Caramel Swirl',c:'#D9923B',bg:'#F7DDB9',cat:'Creamy',price:369,d:'Slow-cooked caramel swirled through a salted butter base.'},
+ {id:'blue',name:'Blueberry Lavender',c:'#9B8CE8',bg:'#DDD7FA',cat:'Fruity',price:379,d:'Wild blueberry jam and a whisper of culinary lavender.'},
+ {id:'van',name:'Madagascan Vanilla',c:'#FFF1C9',bg:'#FFF8E0',cat:'Creamy',price:329,d:'The classic. Real vanilla bean flecks in a rich custard base.'},
+ {id:'coco',name:'Tender Coconut',c:'#E4F2E4',bg:'#F2F9F2',cat:'Creamy',price:349,d:'Fresh coconut malai and tender coconut water, light and cooling.'}
+];
+const CATS=['All','Fruity','Creamy','Chocolatey','Nutty'];
+const SCOOP=70, CONE_BASE=30, FREE_SHIP=799, SHIP=49;
+const $=s=>document.querySelector(s);
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+let cart=[], filter='All', cone=['mango','pista','straw'];
+
+/* scoop art */
+function scoop(c,cx,cy,s=1){
+  const dots=[-38,-19,0,19,38].map(x=>`<circle cx="${cx+x*s}" cy="${cy+38*s}" r="${12*s}"`);
+  const shapes=`<circle cx="${cx}" cy="${cy}" r="${50*s}"/>`+dots.map(d=>d+'/>').join('');
+  return `<g stroke="#3B1630" stroke-width="${8*s}" fill="${c}">${shapes}</g><g fill="${c}">${shapes}</g>
+  <path d="M${cx-28*s} ${cy-20*s}q${8*s} ${-14*s} ${24*s} ${-16*s}" stroke="#fff" stroke-opacity=".65" stroke-width="${6*s}" stroke-linecap="round" fill="none"/>`;
+}
+const flav=id=>FLAVOURS.find(f=>f.id===id);
+
+/* hero cone builder */
+function renderCone(){
+  const w=200,h=340; let s='';
+  s+=`<polygon points="60,200 140,200 100,330" fill="#E9B872" stroke="#3B1630" stroke-width="6" stroke-linejoin="round"/>`;
+  s+=`<path d="M72 222l44 76M88 206l36 62M104 206l-32 54M120 206l-48 80M130 220l-40 76M118 206l-22 40" stroke="#B9803D" stroke-width="3" opacity=".7"/>`;
+  const ys=[185,128,70];
+  cone.forEach((id,i)=>{ s+=scoop(flav(id).c,100,[165,112,62][i]+ (i===0?0:0),.9); });
+  $('#coneArt').innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="100%" role="img" aria-label="Your cone: ${cone.map(i=>flav(i).name).join(', ')}">${s}</svg>`;
+  $('#coneName').textContent=cone.map(i=>flav(i).name).join(' + ');
+  $('#conePrice').textContent=inr(CONE_BASE+SCOOP*cone.length);
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',cone.includes(b.dataset.id)));
+}
+$('#chips').innerHTML=FLAVOURS.map(f=>`<button class="chip" data-id="${f.id}" aria-pressed="false"><i style="background:${f.c}"></i>${f.name}</button>`).join('');
+$('#chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  const id=b.dataset.id;
+  if(cone.includes(id)){ if(cone.length>1) cone=cone.filter(x=>x!==id); }
+  else{ cone.push(id); if(cone.length>3) cone.shift(); }
+  renderCone();
+});
+$('#addCone').onclick=()=>{
+  addToCart({id:'cone:'+cone.join('+'),name:'Custom cone',sub:cone.map(i=>flav(i).name).join(', '),price:CONE_BASE+SCOOP*cone.length,c:flav(cone[0]).c});
+};
+
+/* marquee */
+const mq=FLAVOURS.map(f=>f.name).join('  ✦  ')+'  ✦  ';
+$('#marq').textContent=mq+mq+mq+mq;
+
+/* shop */
+$('#filters').innerHTML=CATS.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c==='All'}">${c}</button>`).join('');
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  filter=b.dataset.cat;
+  document.querySelectorAll('#filters .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  renderGrid();
+});
+function renderGrid(){
+  $('#grid').innerHTML=FLAVOURS.filter(f=>filter==='All'||f.cat===filter).map(f=>`
+  <article class="card">
+    <div class="art" style="background:${f.bg}"><svg viewBox="0 0 130 120" aria-hidden="true">${scoop(f.c,65,56,1)}</svg></div>
+    <div class="body">
+      <h3>${f.name}</h3><p>${f.d}</p>
+      <div class="meta"><div class="price">${inr(f.price)} <span>/ 500 ml</span></div>
+      <button class="add" data-id="${f.id}" aria-label="Add ${f.name} to cart">Add</button></div>
+    </div>
+  </article>`).join('');
+}
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('.add'); if(!b) return;
+  const f=flav(b.dataset.id);
+  addToCart({id:f.id,name:f.name,sub:'500 ml tub',price:f.price,c:f.c});
+});
+
+/* cart */
+function addToCart(p){
+  const ex=cart.find(i=>i.id===p.id);
+  ex?ex.qty++:cart.push({...p,qty:1});
+  renderCart(); toast(p.name+' added to cart');
+  const cb=$('#openCart'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump');
+}
+function renderCart(){
+  const n=cart.reduce((a,i)=>a+i.qty,0), sub=cart.reduce((a,i)=>a+i.qty*i.price,0);
+  const ship=sub===0?0:(sub>=FREE_SHIP?0:SHIP);
+  $('#count').textContent=n;
+  $('#sub').textContent=inr(sub);
+  $('#ship').textContent=sub===0?'—':(ship?inr(ship):'Free');
+  $('#total').textContent=inr(sub+ship);
+  $('#checkout').disabled=n===0;
+  $('#items').innerHTML=n===0?`<div class="empty"><h3>Your cart is empty</h3><p>Add a tub or build a cone to get started.</p></div>`:
+   cart.map(i=>`<div class="item"><span class="dot" style="background:${i.c}"></span>
+     <div><b>${i.name}</b><small>${i.sub}</small>
+       <div class="qty"><button data-a="dec" data-id="${i.id}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button data-a="inc" data-id="${i.id}" aria-label="Increase quantity">+</button></div></div>
+     <b>${inr(i.price*i.qty)}</b></div>`).join('')
+     +(sub<FREE_SHIP?`<p class="note" style="margin-top:14px">Add ${inr(FREE_SHIP-sub)} more for free delivery.</p>`:'');
+}
+$('#items').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]'); if(!b) return;
+  const it=cart.find(i=>i.id===b.dataset.id);
+  it.qty+= b.dataset.a==='inc'?1:-1;
+  if(it.qty<1) cart=cart.filter(i=>i!==it);
+  renderCart();
+});
+const drawer=$('#drawer'), scrim=$('#scrim');
+function openCart(o){
+  drawer.classList.toggle('on',o); scrim.classList.toggle('on',o);
+  drawer.setAttribute('aria-hidden',!o);
+  if(o) $('#closeCart').focus(); else $('#openCart').focus();
+}
+$('#openCart').onclick=()=>openCart(true);
+$('#closeCart').onclick=scrim.onclick=()=>openCart(false);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') openCart(false); });
+$('#checkout').onclick=()=>{
+  const num='SF'+Math.floor(10000+Math.random()*90000);
+  cart=[]; renderCart();
+  $('#items').innerHTML=`<div class="done"><svg width="90" viewBox="0 0 130 120">${scoop('#FF8FA8',65,56,1)}</svg><h3>Order placed!</h3><p>Your order <b>${num}</b> is being churned and packed. We'll deliver it cold within 90 minutes.</p></div>`;
+};
+let tt;
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),1800); }
+$('#news').onsubmit=e=>{ e.preventDefault(); e.target.reset(); toast('Subscribed! Watch for new flavours.'); };
+
+renderCone(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
